@@ -21,7 +21,8 @@ You can choose between two alternatives: running the pre-built image directly fr
 You do not need to clone this repository or build anything. Simply run the following command in the terminal folder where you want to receive the compiled firmware files (`.bin` / `.hex`).
 
 **On Linux / macOS:**
-``bash
+
+```bash
 docker run --rm -v "${PWD}":/output raulya/u360gts-stm32:latest
 ```
 
