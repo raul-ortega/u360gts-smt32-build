@@ -15,6 +15,12 @@ RUN apt-get update && apt-get install -y \
     python3 \
     && rm -rf /var/lib/apt/lists/*
 
+# Allow git to operate on repositories mounted from the host: the container runs
+# as root while the mount is owned by the host user, which trips git's "detected
+# dubious ownership" safety check and silently breaks the version stamping in the
+# firmware Makefile (u360gts issue #163).
+RUN git config --global --add safe.directory '*'
+
 # Create the directory where the user's volume will be mounted
 RUN mkdir /output
 
